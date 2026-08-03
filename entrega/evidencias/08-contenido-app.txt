@@ -1,0 +1,14 @@
+total 56
+drwxr-xr-x 1 root root 4096 Aug  3 12:18 .
+drwxr-xr-x 1 root root 4096 Aug  3 12:20 ..
+drwxr-xr-x 8 root root 4096 Aug  3 12:17 .git
+-rw-r--r-- 1 root root   62 Aug  3 12:04 .gitignore
+-rw-r--r-- 1 root root  862 Aug  3 12:04 Dockerfile
+-rw-r--r-- 1 root root  862 Aug  3 12:12 Dockerfile.original
+-rw-r--r-- 1 root root 1562 Aug  3 12:04 ENTREGA.md
+-rw-r--r-- 1 root root 1331 Aug  3 12:04 Makefile
+-rw-r--r-- 1 root root 4755 Aug  3 12:04 README.md
+drwxr-xr-x 3 root root 4096 Aug  3 12:18 app
+drwxr-xr-x 2 root root 4096 Aug  3 12:04 docs
+drwxr-xr-x 3 root root 4096 Aug  3 12:04 entrega
+drwxr-xr-x 2 root root 4096 Aug  3 12:04 scripts
