@@ -54,11 +54,11 @@ cat entrega/rejilla-diagnostico.md*(Agrega las filas que hayas encontrado.)*
 
 |---|---|---|---|
 
-| `python:3.12` | 405,6 MB | 27,97 s |  |
+| `python:3.12` | 405,6 MB | 27,97 s | Incluye la cadena buildpack-deps: 1187,6 MB de base con herramientas de compilacion innecesarias en runtime |
 
-| `python:3.12-slim` | 55,7 MB | 21,46 s |  |
+| `python:3.12-slim` | 55,7 MB | 21,46 s | Menor tamano y menor tiempo de build. Mantiene glibc, compatible con las ruedas manylinux de PyPI |
 
-| `python:3.12-alpine` | 57,6 MB | 59,55 s |  |**Cuál elegiríamos para producción y por qué:**
+| `python:3.12-alpine` | 57,6 MB | 59,55 s | Descartada: mayor tamano, mayor tiempo de build e incompatibilidad de herramientas (adduser en lugar de useradd) |**Cuál elegiríamos para producción y por qué:**
 
 \---
 
