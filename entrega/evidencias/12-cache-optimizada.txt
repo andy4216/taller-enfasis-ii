@@ -1,0 +1,50 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 591B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 143B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.46kB done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:57cd7c3a7a273101a6485ba99423ee568157882804b1124b4dd04266317710de
+#5 resolve docker.io/library/python:3.12-slim@sha256:57cd7c3a7a273101a6485ba99423ee568157882804b1124b4dd04266317710de 0.0s done
+#5 DONE 0.0s
+
+#6 [3/6] WORKDIR /app
+#6 CACHED
+
+#7 [4/6] COPY app/requirements.txt ./app/requirements.txt
+#7 CACHED
+
+#8 [2/6] RUN useradd --create-home --uid 10001 appuser
+#8 CACHED
+
+#9 [5/6] RUN pip install --no-cache-dir -r app/requirements.txt
+#9 CACHED
+
+#10 [6/6] COPY --chown=appuser:appuser app/ ./app/
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers 0.1s done
+#11 exporting manifest sha256:ec4297e09294277d48430770bfa50c29676167bcef268f721b81b44b06ca77fa 0.0s done
+#11 exporting config sha256:4990152e1ee59da1a459f51486b6d894b0c3ac58d8dc410ca932ddb5868d4bed
+#11 exporting config sha256:4990152e1ee59da1a459f51486b6d894b0c3ac58d8dc410ca932ddb5868d4bed 0.0s done
+#11 exporting attestation manifest sha256:bbc46d92fc24304509ea4b1f932a31c50bdccd0f31a4f889e1859eef90123967 0.0s done
+#11 exporting manifest list sha256:562e437733ccd57640efe59a2998f07ee6241ac10f6a517777fafb8529a36628 0.0s done
+#11 naming to docker.io/library/mi-app:optimizada done
+#11 unpacking to docker.io/library/mi-app:optimizada 0.0s done
+#11 DONE 0.2s
+
+real	0m0.576s
+user	0m0.064s
+sys	0m0.062s

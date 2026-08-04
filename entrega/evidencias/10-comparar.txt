@@ -1,0 +1,28 @@
+./scripts/medir.sh mi-app:original
+==============================================
+ Midiendo: mi-app:original
+==============================================
+Tamano.................: 481.4 MB
+Capas..................: 15
+Usuario configurado....: root (NO DEFINIDO)
+Healthcheck............: no
+Forma de CMD...........: shell (revisar manejo de senales)
+Secretos expuestos.....: SI  <-- revisa docker history y docker inspect
+Prueba funcional.......: PASA
+
+Fila para ENTREGA.md:
+| mi-app:original | 481.4 MB | 15 | root (NO DEFINIDO) | PASA |
+./scripts/medir.sh mi-app:optimizada
+==============================================
+ Midiendo: mi-app:optimizada
+==============================================
+Tamano.................: 55.7 MB
+Capas..................: 9
+Usuario configurado....: appuser
+Healthcheck............: si
+Forma de CMD...........: exec
+Secretos expuestos.....: no
+Prueba funcional.......: PASA
+
+Fila para ENTREGA.md:
+| mi-app:optimizada | 55.7 MB | 9 | appuser | PASA |
