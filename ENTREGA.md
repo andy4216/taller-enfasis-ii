@@ -60,6 +60,8 @@ cat entrega/rejilla-diagnostico.md*(Agrega las filas que hayas encontrado.)*
 
 | `python:3.12-alpine` | 57,6 MB | 59,55 s | Descartada: mayor tamano, mayor tiempo de build e incompatibilidad de herramientas (adduser en lugar de useradd) |**Cuál elegiríamos para producción y por qué:**
 
+python:3.12-slim. La base completa arrastra 1187,6 MB de buildpack-deps que no se usan en runtime, y alpine no compensa: pesa mas (57,6 MB frente a 55,7 MB), tarda casi el triple (59,55 s frente a 21,46 s) y obliga a cambiar herramientas del sistema (adduser en lugar de useradd).
+
 \---
 
 ## 5\. Un cambio que intentamos y no funcionó
