@@ -16,7 +16,6 @@
 | 36 | CMD python -m uvicorn ... | | |
 | — | (archivo ausente en el repositorio) | | |
 
-Total identificadas: __ de 14
 
 
 
@@ -43,5 +42,7 @@ Total identificadas: __ de 14
 | 14 | tag mutable python:3.12, Docker resolvio sha256:7ad6d21a pero ese digest cambia con cada actualizacion de la base y el build deja de ser reproducible | reproducibilidad |
 | 14 | imagen base completa de 1187,6 MB con la cadena buildpack-deps, herramientas de compilacion que la aplicacion no necesita en runtime | tamano |
 | 26 | instala sin fijar version, el build de hoy y el de dentro de seis meses traen versiones distintas de pytest, black, flake8, ipython y httpx | reproducibilidad |
+
+| 20 | apt-get install sin no-install-recommends arrastra libgpm2, libsodium23, vim-common, vim-runtime y xxd que nadie pidio | tamano / reproducibilidad |
 
 Total identificadas: 14 de 14
