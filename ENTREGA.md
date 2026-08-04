@@ -1,39 +1,40 @@
 # Entrega — Taller
 
-**Estudiantes:**
-**Fecha:**
-**Rama:**
+**Estudiantes:
+Fecha:
+Rama:**
 
----
+\---
 
-## 1. Tabla comparativa
+## 1\. Tabla comparativa
+
+
+
+| 1 | 95,5 MB de dev tools que la API no ejecuta | 26 | eliminada la instruccion | herramientas de desarrollo no van en runtime |
 
 | Métrica | Original | Optimizada | Mejora | Comando usado |
+
 |---|---|---|---|---|
-| Tamaño |  |  |  | `docker image inspect --format '{{.Size}}'` |
-| Capas |  |  |  | `docker image inspect --format '{{len .RootFS.Layers}}'` |
-| Build en frío |  |  |  | `time docker build --no-cache` |
-| Rebuild tras cambio de código |  |  |  | `time docker build` |
-| Usuario efectivo |  |  |  | `docker image inspect --format '{{.Config.User}}'` |
-| Prueba funcional |  |  |  | `./scripts/prueba-funcional.sh` |
 
----
+| Tamaño | 481,4 MB | 55,7 MB | -88,4% | `./scripts/medir.sh` |
 
-## 2. Fallas identificadas
+| Capas | 15 | 9 | -6 | `docker image inspect --format '{{len .RootFS.Layers}}'` |
 
-Encontramos ___ de 14.
+| Build en frío | 4m33s | 1m15s | -72% | `time docker build --no-cache` |
 
-| # | Falla | Línea | Corrección aplicada | Concepto |
-|---|---|---|---|---|
-| 1 |  |  |  |  |
-| 2 |  |  |  |  |
-| 3 |  |  |  |  |
+| Rebuild tras cambio de código | 33,626 s | 0,948 s | 35x mas rapido | `time docker build` |
 
-*(Agrega las filas que hayas encontrado.)*
+| Usuario efectivo | root | appuser | corregido | `docker image inspect --format '{{.Config.User}}'` |
 
----
+| Prueba funcional | PASA | PASA | se mantiene | `./scripts/prueba-funcional.sh` |---
 
-## 3. El secreto
+## 2\. Fallas identificadas
+
+cat entrega/rejilla-diagnostico.md*(Agrega las filas que hayas encontrado.)*
+
+\---
+
+## 3\. El secreto
 
 **¿La imagen pesa menos después del `rm`?**
 
@@ -45,21 +46,23 @@ Encontramos ___ de 14.
 
 **¿Cuál es la forma correcta de manejar ese secreto?**
 
----
+\---
 
-## 4. Comparativa de imágenes base
+## 4\. Comparativa de imágenes base
 
 | Base | Tamaño final | Tiempo de build | Observaciones |
+
 |---|---|---|---|
-| `python:3.12` |  |  |  |
-| `python:3.12-slim` |  |  |  |
-| (alpine / distroless) |  |  |  |
 
-**Cuál elegiríamos para producción y por qué:**
+| `python:3.12` | 405,6 MB | 27,97 s |  |
 
----
+| `python:3.12-slim` | 55,7 MB | 21,46 s |  |
 
-## 5. Un cambio que intentamos y no funcionó
+| `python:3.12-alpine` | 57,6 MB | 59,55 s |  |**Cuál elegiríamos para producción y por qué:**
+
+\---
+
+## 5\. Un cambio que intentamos y no funcionó
 
 **Qué intentamos:**
 
@@ -67,10 +70,31 @@ Encontramos ___ de 14.
 
 **Por qué no funcionó:**
 
----
+\---
 
-## 6. Nuestro Dockerfile final
+## 6\. Nuestro Dockerfile final
 
 ```dockerfile
-(pega aquí tu Dockerfile con comentarios)
+(FROM python:3.12-slim
+
+RUN useradd --create-home --uid 10001 appuser
+
+WORKDIR /app
+
+COPY app/requirements.txt ./app/requirements.txt
+
+RUN pip install --no-cache-dir -r app/requirements.txt
+
+COPY --chown=appuser:appuser app/ ./app/
+
+USER appuser
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \\
+
+&#x20; CMD \["python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status==200 else 1)"]
+
+CMD \["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"])
 ```
+
