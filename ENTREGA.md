@@ -38,6 +38,8 @@ cat entrega/rejilla-diagnostico.md*(Agrega las filas que hayas encontrado.)*
 
 **¿La imagen pesa menos después del `rm`?**
 
+No, pesa mas. Las capas de una imagen son inmutables y aditivas: el `rm` no puede borrar contenido de una capa anterior, solo escribe un marcador whiteout (`app/.wh..dbpass`) que ocupa 8,19 kB. El archivo original de 12,3 kB sigue intacto en el blob de la capa que lo creo.
+
 **¿La contraseña sigue siendo recuperable? Evidencia:**
 
 ```
