@@ -1,8 +1,10 @@
 # Entrega — Taller
 
-**Estudiantes:
-Fecha:
-Rama:**
+**Estudiantes:** Carlos Castro
+
+**Fecha:** 3 de agosto de 2026
+
+**Rama:** taller-castro
 
 \---
 
