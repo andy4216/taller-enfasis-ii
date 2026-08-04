@@ -1,0 +1,89 @@
+===== python:3.12 =====
+#10 DONE 12.0s
+
+#11 [6/6] COPY --chown=appuser:appuser app/ ./app/
+#11 DONE 0.1s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 1.3s done
+#12 exporting manifest sha256:b4733487af60c36d89d420b51e09ab65db2fcbb07fbe913dc12d052dc5f2477a 0.0s done
+#12 exporting config sha256:0ab3c8e39e9c45b831d56f2f9a1ccc806ebb9c893dcfdefbbc69c3bf863819cf 0.0s done
+#12 exporting attestation manifest sha256:8f79a1f3b528beb6e5e67d160cacae1af6da57213903f2cc2ebfef6b1cfacfd2 0.0s done
+#12 exporting manifest list sha256:74d78a6baf54eb0c7d0c51e799c058c90363641e571e47838bbc8eed53870e7b 0.0s done
+#12 naming to docker.io/library/mi-app:base- done
+#12 unpacking to docker.io/library/mi-app:base-
+#12 unpacking to docker.io/library/mi-app:base- 0.4s done
+#12 DONE 1.8s
+
+real	0m15.443s
+user	0m0.130s
+sys	0m0.071s
+===== python:3.12-slim =====
+#9 DONE 11.0s
+
+#10 [6/6] COPY --chown=appuser:appuser app/ ./app/
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 1.4s done
+#11 exporting manifest sha256:d0e2f13b0cf8962acf5bf745f87e2aacc9940b91cc624ae5dee7dc79f80bcf91 0.0s done
+#11 exporting config sha256:0415644f3e68cbf84fb490d31af09071d12c547f7087c6932ac58d926d4360e0 0.0s done
+#11 exporting attestation manifest sha256:ffabd0e66ae19c2541226f5c1e186aa055d9645c4d7f3cae1d34bc72d9062be4 0.0s done
+#11 exporting manifest list sha256:56848d189bcfe112936f952076df7407491c371b5fa80378bb336575499b363e 0.0s done
+#11 naming to docker.io/library/mi-app:base--slim done
+#11 unpacking to docker.io/library/mi-app:base--slim
+#11 unpacking to docker.io/library/mi-app:base--slim 0.4s done
+#11 DONE 1.8s
+
+real	0m13.624s
+user	0m0.079s
+sys	0m0.080s
+===== python:3.12-alpine =====
+#6 [2/6] RUN useradd --create-home --uid 10001 appuser
+#6 0.203 /bin/sh: useradd: not found
+#6 ERROR: process "/bin/sh -c useradd --create-home --uid 10001 appuser" did not complete successfully: exit code: 127
+------
+ > [2/6] RUN useradd --create-home --uid 10001 appuser:
+0.203 /bin/sh: useradd: not found
+------
+Dockerfile.comparar:3
+--------------------
+   1 |     ARG BASE=python:3.12-slim
+   2 |     FROM ${BASE}
+   3 | >>> RUN useradd --create-home --uid 10001 appuser
+   4 |     WORKDIR /app
+   5 |     COPY app/requirements.txt ./app/requirements.txt
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c useradd --create-home --uid 10001 appuser" did not complete successfully: exit code: 127
+
+real	0m2.730s
+user	0m0.061s
+sys	0m0.062s
+==============================================
+ Midiendo: mi-app:base-
+==============================================
+Tamano.................: 406.3 MB
+Capas..................: 12
+Usuario configurado....: appuser
+Healthcheck............: si
+Forma de CMD...........: exec
+Secretos expuestos.....: no
+Prueba funcional.......: PASA
+
+Fila para ENTREGA.md:
+| mi-app:base- | 406.3 MB | 12 | appuser | PASA |
+==============================================
+ Midiendo: mi-app:base--slim
+==============================================
+Tamano.................: 55.7 MB
+Capas..................: 9
+Usuario configurado....: appuser
+Healthcheck............: si
+Forma de CMD...........: exec
+Secretos expuestos.....: no
+Prueba funcional.......: PASA
+
+Fila para ENTREGA.md:
+| mi-app:base--slim | 55.7 MB | 9 | appuser | PASA |
